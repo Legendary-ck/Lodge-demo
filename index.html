@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riverbend Haven Lodge — Comfortable Stays &amp; Warm Hospitality</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(27, 67, 50, 0.92), rgba(45, 106, 79, 0.85)),
+                  url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      color: #ffffff;
+      padding: 5.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e5e7eb;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Shared Section Styles */
+    section {
+      padding: 4rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Rooms Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #d1d5db;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title-row h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent-hover);
+      white-space: nowrap;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .card-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* Amenities */
+    .amenities-section {
+      background-color: #eef5f1;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .feature-box h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Location & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-info {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .contact-info h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .info-item {
+      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+    }
+
+    .info-item strong {
+      color: var(--primary);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #d1d5db;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 4rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Riverbend Haven Lodge</a>
+      <nav class="nav-links">
+        <a href="#rooms">Rooms &amp; Rates</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a href="https://wa.me/260970000000?text=Hello%20Riverbend%20Haven%20Lodge,%20I%20would%20like%20to%20inquire%20about%20room%20availability." target="_blank" rel="noopener" class="btn btn-primary">
+        Book on WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Quiet Comfort • Central Location</span>
+      <h1>Your Peaceful Stay Away From Home</h1>
+      <p>Clean, air-conditioned rooms, complimentary breakfast, and fast Wi-Fi—just minutes from town. Book directly on WhatsApp in seconds.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/260970000000?text=Hello,%20I%20would%20like%20to%20book%20a%20room." target="_blank" rel="noopener" class="btn btn-primary">
+          Chat on WhatsApp to Book
+        </a>
+        <a href="#rooms" class="btn btn-outline">View Rooms &amp; Rates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms & Rates -->
+  <section id="rooms">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rooms &amp; Nightly Rates</h2>
+        <p>Every room includes complimentary breakfast, fresh linens, and high-speed Wi-Fi.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Standard En-Suite Room" />
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>Standard Room</h3>
+              <span class="price">K650 / night</span>
+            </div>
+            <p>Cozy queen bed, en-suite hot shower, air conditioning, work desk, and smart TV.</p>
+            <a href="https://wa.me/260970000000?text=Hello,%20I%20would%20like%20to%20book%20the%20Standard%20Room%20(K650/night)." target="_blank" rel="noopener" class="card-btn">
+              Book Standard Room
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Deluxe Garden Chalet" />
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>Deluxe Chalet</h3>
+              <span class="price">K950 / night</span>
+            </div>
+            <p>Spacious king bed, private veranda overlooking the garden, mini-fridge, and tea station.</p>
+            <a href="https://wa.me/260970000000?text=Hello,%20I%20would%20like%20to%20book%20the%20Deluxe%20Chalet%20(K950/night)." target="_blank" rel="noopener" class="card-btn">
+              Book Deluxe Chalet
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Family Two-Bedroom Cottage" />
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>Family Cottage</h3>
+              <span class="price">K1,400 / night</span>
+            </div>
+            <p>Two separate bedrooms, lounge area, dining table, and private parking for up to 4 guests.</p>
+            <a href="https://wa.me/260970000000?text=Hello,%20I%20would%20like%20to%20book%20the%20Family%20Cottage%20(K1,400/night)." target="_blank" rel="noopener" class="card-btn">
+              Book Family Cottage
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section id="amenities" class="amenities-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Included With Your Stay</h2>
+        <p>Designed for business travelers, families, and weekend guests.</p>
+      </div>
+      <div class="grid-4">
+        <div class="feature-box">
+          <h3>Free Breakfast</h3>
+          <p>Freshly prepared hot breakfast served daily from 06:30 to 09:30.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Fast Wi-Fi &amp; Backup Power</h3>
+          <p>Reliable internet and solar/generator backup so you stay connected.</p>
+        </div>
+        <div class="feature-box">
+          <h3>24/7 Secure Parking</h3>
+          <p>Walled compound with round-the-clock security and guarded parking.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Easy Check-In</h3>
+          <p>Confirm availability and pay via mobile money, card, or cash on arrival.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Contact -->
+  <section id="location">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Visit or Message Us</h3>
+          <div class="info-item"><strong>Address:</strong> Plot 42, Riverside Drive (Sample Location)</div>
+          <div class="info-item"><strong>Reception Hours:</strong> Open 24 Hours Daily</div>
+          <div class="info-item"><strong>Check-In / Check-Out:</strong> 14:00 / 10:00</div>
+          <div class="info-item"><strong>Phone / WhatsApp:</strong> +260 970 000 000</div>
+          <br />
+          <a href="https://wa.me/260970000000?text=Hello,%20please%20send%20me%20directions%20to%20the%20lodge." target="_blank" rel="noopener" class="btn btn-primary">
+            Message Reception on WhatsApp
+          </a>
+        </div>
+        <iframe
+          class="map-frame"
+          title="Lodge Location Map"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=23.10%2C-15.30%2C23.16%2C-15.25&amp;layer=mapnik"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Riverbend Haven Lodge. Demo website built for portfolio showcase.</p>
+  </footer>
+
+</body>
+</html>
